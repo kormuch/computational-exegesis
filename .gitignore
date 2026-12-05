@@ -1,0 +1,34 @@
+# Generated database (rebuild with: cd exegese-tool && python build_db.py)
+exegese-tool/data/exegese.db
+
+# STEPBible raw data (clone separately: https://github.com/STEPBible/STEPBible-Data)
+exegese-tool/data/stepbible/
+
+# Logs
+exegese-tool/logs/
+logs/
+
+# Saved views (user-specific)
+exegese-tool/data/views.json
+
+# Personal correspondence
+exegese-paper/mail.txt
+
+# PDFs
+*.pdf
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/

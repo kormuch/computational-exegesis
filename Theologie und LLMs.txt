@@ -1,0 +1,2 @@
+THEOLOGIE 
+Strukturierte hermeneutische Analyse von großen Textkorpora. das macht ein LLM. es analysiert und generiert komplexe texte basierende auf bestimmten systematiken und mustern

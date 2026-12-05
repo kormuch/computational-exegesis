@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agentic Bible Exegesis — TEA</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #0d1117;
+    color: #e6edf3;
+    overflow: hidden;
+  }
+
+  .slide {
+    display: none;
+    width: 100vw;
+    height: 100vh;
+    padding: 60px 80px;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .slide.active { display: flex; }
+
+  h1 {
+    font-size: 52px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.15;
+    margin-bottom: 24px;
+  }
+
+  h2 {
+    font-size: 38px;
+    font-weight: 700;
+    color: #58a6ff;
+    margin-bottom: 32px;
+    line-height: 1.2;
+  }
+
+  h3 {
+    font-size: 26px;
+    font-weight: 600;
+    color: #8b949e;
+    margin-bottom: 20px;
+  }
+
+  p, li {
+    font-size: 26px;
+    line-height: 1.6;
+    color: #c9d1d9;
+  }
+
+  ul { list-style: none; padding: 0; }
+
+  ul li {
+    padding: 10px 0;
+    padding-left: 30px;
+    position: relative;
+  }
+
+  ul li::before {
+    content: "\25B8";
+    color: #58a6ff;
+    position: absolute;
+    left: 0;
+    font-size: 20px;
+  }
+
+  .highlight { color: #58a6ff; font-weight: 700; }
+  .accent { color: #f0883e; font-weight: 700; }
+  .dim { color: #8b949e; }
+  .small { font-size: 20px; color: #8b949e; }
+
+  .quote {
+    font-size: 30px;
+    font-style: italic;
+    color: #c9d1d9;
+    border-left: 4px solid #58a6ff;
+    padding: 20px 30px;
+    margin: 20px 0;
+    background: rgba(88, 166, 255, 0.05);
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 20px 0;
+  }
+
+  th {
+    text-align: left;
+    font-size: 20px;
+    font-weight: 700;
+    color: #58a6ff;
+    padding: 12px 20px;
+    border-bottom: 2px solid #30363d;
+  }
+
+  td {
+    font-size: 22px;
+    color: #c9d1d9;
+    padding: 10px 20px;
+    border-bottom: 1px solid #21262d;
+  }
+
+  tr:hover td { background: rgba(88, 166, 255, 0.04); }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .col-header {
+    font-size: 22px;
+    font-weight: 700;
+    color: #f0883e;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #f0883e;
+  }
+
+  .arrow-center {
+    font-size: 48px;
+    color: #58a6ff;
+    text-align: center;
+    margin: 20px 0;
+  }
+
+  .code {
+    font-family: 'Cascadia Code', 'Consolas', monospace;
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    padding: 20px 24px;
+    font-size: 20px;
+    color: #7ee787;
+    margin: 20px 0;
+    white-space: pre;
+  }
+
+  .slide-number {
+    position: fixed;
+    bottom: 20px;
+    right: 30px;
+    font-size: 16px;
+    color: #484f58;
+  }
+
+  .tag {
+    display: inline-block;
+    background: #1f6feb22;
+    border: 1px solid #1f6feb;
+    color: #58a6ff;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 18px;
+    margin: 4px;
+  }
+
+  .logo {
+    font-size: 18px;
+    font-weight: 700;
+    color: #484f58;
+    position: fixed;
+    bottom: 20px;
+    left: 30px;
+    letter-spacing: 2px;
+  }
+
+  kbd {
+    background: #21262d;
+    border: 1px solid #30363d;
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 14px;
+    color: #8b949e;
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+</style>
+</head>
+<body>
+
+<!-- SLIDE 1: Title -->
+<div class="slide active" id="s1">
+  <div>
+    <h3>TEA — Theology, Ethics, AI</h3>
+    <h1>Agentic Bible Exegesis</h1>
+    <p style="font-size: 32px; color: #8b949e; margin-top: 16px;">Why a Multi-Agent System Can Interpret Scripture</p>
+    <p style="margin-top: 40px; font-size: 22px;">Korbinian Much</p>
+    <p class="small">Diploma in Theology (Tubingen) &middot; M.Sc. Applied AI (in progress)</p>
+  </div>
+</div>
+
+<!-- SLIDE 2: The Premise -->
+<div class="slide" id="s2">
+  <h2>The Premise</h2>
+  <div class="quote">
+    Agentic BI systems query databases, find patterns, and generate reports &mdash; autonomously.<br><br>
+    What if you build the same thing for a 3,000-year-old text corpus?
+  </div>
+  <p style="margin-top: 30px;">Biblical exegesis is, at its core, a series of <span class="highlight">formal operations on text</span>.</p>
+  <p style="margin-top: 12px;">The Bible is a <span class="highlight">simpler dataset</span> than any corporate database.</p>
+</div>
+
+<!-- SLIDE 3: Agentic BI vs. Agentic Exegesis -->
+<div class="slide" id="s3">
+  <h2>Agentic BI &rarr; Agentic Exegesis</h2>
+  <div class="two-col">
+    <div>
+      <div class="col-header">Agentic BI</div>
+      <ul>
+        <li>Corporate database</li>
+        <li>Agent writes SQL, extracts data</li>
+        <li>Agent runs statistical analysis</li>
+        <li>Agent writes the report</li>
+        <li><span class="dim">Millions of rows, changing schemas</span></li>
+      </ul>
+    </div>
+    <div>
+      <div class="col-header">Agentic Exegesis</div>
+      <ul>
+        <li>Bible text corpus (Hebrew, translations, morphology)</li>
+        <li>Agent queries concordance, word frequencies</li>
+        <li>Agent runs TF-IDF, clustering, classification</li>
+        <li>Agent synthesizes exegetical findings</li>
+        <li><span class="highlight">31,000 verses, stable for centuries</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 4: Text-to-SQL Example -->
+<div class="slide" id="s4">
+  <h2>The Agent Writes SQL</h2>
+  <p>Bible database schema: <span class="dim">book, chapter, verse, text</span></p>
+  <div class="code">SELECT book, chapter, verse, text
+FROM verses
+WHERE text LIKE '%covenant%'
+  AND book = 1
+ORDER BY chapter, verse;</div>
+  <p style="margin-top: 20px;">Text-to-SQL is <span class="highlight">production-ready technology</span>.</p>
+  <p>This schema is trivial for any LLM agent.</p>
+</div>
+
+<!-- SLIDE 5: Exegesis = Formal Operations -->
+<div class="slide" id="s5">
+  <h2>What Exegetes Do &mdash; and the Algorithm</h2>
+  <table>
+    <tr>
+      <th>Exegetical Method</th>
+      <th>What It Does</th>
+      <th>Algorithm</th>
+    </tr>
+    <tr>
+      <td>Textual Criticism</td>
+      <td>Compare manuscript variants</td>
+      <td>DB query + diff</td>
+    </tr>
+    <tr>
+      <td>Source Criticism</td>
+      <td>Separate text layers (P / non-P)</td>
+      <td>TF-IDF + Clustering</td>
+    </tr>
+    <tr>
+      <td>Form Criticism</td>
+      <td>Classify genres</td>
+      <td>Naive Bayes / SVM</td>
+    </tr>
+    <tr>
+      <td>Tradition History</td>
+      <td>Find intertextual connections</td>
+      <td>Semantic embeddings</td>
+    </tr>
+    <tr>
+      <td>Synthesis</td>
+      <td>Formulate interpretation</td>
+      <td>LLM + RAG</td>
+    </tr>
+  </table>
+  <p class="small" style="margin-top: 16px;">The LLM only comes in at the end. Everything below it is deterministic and verifiable.</p>
+</div>
+
+<!-- SLIDE 6: Escalation Model -->
+<div class="slide" id="s6">
+  <h2>The Escalation Model</h2>
+  <table>
+    <tr><th>Level</th><th>Method</th><th>Transparency</th><th>Year</th></tr>
+    <tr><td>0</td><td>Concordance search</td><td style="color:#7ee787;">Full</td><td class="dim">1890</td></tr>
+    <tr><td>1</td><td>TF-IDF</td><td style="color:#7ee787;">Full</td><td class="dim">1972</td></tr>
+    <tr><td>2</td><td>Clustering / Topic Modeling</td><td style="color:#e3b341;">Reproducible</td><td class="dim">1990s</td></tr>
+    <tr><td>3</td><td>Supervised ML</td><td style="color:#e3b341;">Training-dependent</td><td class="dim">2000s</td></tr>
+    <tr><td>4</td><td>Transformer Embeddings</td><td style="color:#f85149;">Black box</td><td class="dim">2017+</td></tr>
+    <tr><td>5</td><td>LLM Synthesis (RAG)</td><td style="color:#f85149;">Grounded black box</td><td class="dim">2023+</td></tr>
+    <tr><td>6</td><td>Multi-agent system</td><td style="color:#f85149;">Minimal</td><td class="dim">2024+</td></tr>
+  </table>
+</div>
+
+<!-- SLIDE 7: The Provocation -->
+<div class="slide" id="s7">
+  <h2>The Provocation</h2>
+  <div class="quote" style="font-size: 28px;">
+    Dershowitz et al. (2015): &gt;90% accuracy separating the Priestly source from non-Priestly material in the Pentateuch.<br><br>
+    No theological knowledge. No training in exegesis. Just word frequencies.
+  </div>
+  <p style="margin-top: 30px; font-size: 28px;">
+    If an algorithm reproduces what <span class="highlight">200 years of scholarship</span> produced &mdash;
+  </p>
+  <p style="font-size: 28px;">
+    what does that tell us about <span class="accent">the method itself</span>?
+  </p>
+</div>
+
+<!-- SLIDE 8: The Gap -->
+<div class="slide" id="s8">
+  <h2>The Gap</h2>
+  <div class="two-col">
+    <div>
+      <div class="col-header">Theologians</div>
+      <ul>
+        <li>Talk about AI ethics</li>
+        <li>Don't build systems</li>
+        <li>Don't engage with the methods</li>
+        <li>"AI can't do exegesis"</li>
+      </ul>
+    </div>
+    <div>
+      <div class="col-header">Computer Scientists</div>
+      <ul>
+        <li>Build tools, reproduce results</li>
+        <li>Frame it as "validation"</li>
+        <li>Don't ask the hermeneutical question</li>
+        <li>Don't read theology journals</li>
+      </ul>
+    </div>
+  </div>
+  <p style="margin-top: 40px; font-size: 28px; text-align: center;">
+    <span class="accent">Nobody connects both sides.</span>
+  </p>
+</div>
+
+<!-- SLIDE 9: Expert in the Loop -->
+<div class="slide" id="s9">
+  <h2>Expert in the Loop</h2>
+  <div class="quote" style="font-size: 26px;">
+    "AI can't do exegesis."<br>
+    &mdash; OK. Then show me <span class="accent">where it's wrong</span>.
+  </div>
+  <ul style="margin-top: 30px;">
+    <li>This goes beyond <span class="dim">Human in the Loop</span> &mdash; it requires an <span class="highlight">Expert in the Loop</span></li>
+    <li>Theologians must be able to <span class="highlight">evaluate</span> whether AI produces good exegesis</li>
+    <li>That means understanding the tools, not dismissing them</li>
+    <li>If you refuse to engage, you can't critique the output</li>
+  </ul>
+  <p style="margin-top: 30px; font-size: 26px;">
+    AI doesn't replace the theologian. It makes the theologian <span class="highlight">more productive</span>.<br>
+    More texts analyzed. More patterns found. More scholarship produced.<br>
+    But <span class="accent">only if you master the tools</span>.
+  </p>
+</div>
+
+<!-- SLIDE 10: What I'm Building -->
+<div class="slide" id="s10">
+  <h2>What I&rsquo;m Building</h2>
+  <ul>
+    <li>A modular system implementing all exegetical steps as <span class="highlight">autonomous agents</span></li>
+    <li>Concordance &rarr; TF-IDF &rarr; Clustering &rarr; ML &rarr; Embeddings &rarr; LLM Synthesis</li>
+    <li>Each level builds on verified results from the level below</li>
+    <li><span class="highlight">Open source</span> on GitHub</li>
+    <li>Academic paper in progress</li>
+  </ul>
+  <p style="margin-top: 40px; font-size: 24px;">
+    I call this <span class="highlight" style="font-size: 28px;">Computational Exegesis</span>.
+  </p>
+</div>
+
+<!-- SLIDE 11: Closing -->
+<div class="slide" id="s11">
+  <div>
+    <h2 style="font-size: 44px;">This is a work in progress.</h2>
+    <p style="font-size: 28px; margin-top: 30px; line-height: 1.8;">
+      If you're a theologian, an AI engineer,<br>
+      or someone who cares about what happens<br>
+      when algorithms meet sacred text &mdash; <span class="highlight">let's talk</span>.
+    </p>
+    <div style="margin-top: 50px;">
+      <span class="tag">linkedin.com/in/korbinian-much</span>
+      <span class="tag">github.com/kormuch</span>
+      <span class="tag">korbinian-much.eu</span>
+    </div>
+    <p style="margin-top: 40px; font-size: 20px; color: #484f58;">TEA &mdash; Theology, Ethics, AI</p>
+  </div>
+</div>
+
+<div class="logo">TEA</div>
+<div class="slide-number" id="slideNum">1 / 11</div>
+<kbd>Arrow keys to navigate</kbd>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  let current = 0;
+
+  function showSlide(n) {
+    slides[current].classList.remove('active');
+    current = (n + slides.length) % slides.length;
+    slides[current].classList.add('active');
+    document.getElementById('slideNum').textContent = (current + 1) + ' / ' + slides.length;
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); showSlide(current + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); showSlide(current - 1); }
+    if (e.key === 'Home') { e.preventDefault(); showSlide(0); }
+    if (e.key === 'End') { e.preventDefault(); showSlide(slides.length - 1); }
+  });
+</script>
+</body>
+</html>
