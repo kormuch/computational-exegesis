@@ -14,8 +14,10 @@ exegese-tool/data/views.json
 # Personal correspondence
 exegese-paper/mail.txt
 
-# PDFs
+# PDFs (except presentation and paper)
 *.pdf
+!exegese-paper/KI Exegese.pdf
+!youtube/presentation-agentic-exegesis.pdf
 
 # Python
 __pycache__/
